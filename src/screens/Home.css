@@ -1,0 +1,313 @@
+/* Screen 3 — Home Dashboard. 12-column grid, generous whitespace. */
+
+.home {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+.home__date-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home__date-label {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--ink-soft);
+  letter-spacing: -0.005em;
+}
+
+.home__grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--s-5);
+}
+
+/* ----- Hero card (8 cols) ----- */
+.home-hero {
+  grid-column: span 8;
+  padding: var(--s-10);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  box-shadow: var(--shadow-hero);
+}
+
+.home-hero__eyebrow {
+  font-size: 11.5px;
+}
+
+.home-hero__amount {
+  margin-top: var(--s-3);
+  letter-spacing: -0.028em;
+}
+
+.home-hero__sub {
+  font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  max-width: 520px;
+}
+
+.home-hero__rule {
+  height: 1px;
+  background: var(--rule);
+  margin: var(--s-6) 0 var(--s-2);
+}
+
+.home-confidence {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.home-confidence__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+
+.home-confidence__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+
+.home-confidence__text {
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.home-confidence__amount {
+  font-weight: 600;
+}
+
+.home-hero__footer {
+  margin-top: var(--s-5);
+}
+
+.home-math-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  padding: 6px 0;
+  transition: color var(--dur) var(--ease-soft);
+}
+
+.home-math-link:hover { color: var(--terracotta); }
+
+.home-math {
+  margin-top: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  background: var(--bg);
+  border-radius: var(--r-md);
+  border: 1px solid var(--rule);
+  font-size: 13.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.home-math__row {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-soft);
+}
+
+.home-math__row--total {
+  color: var(--ink);
+  font-weight: 600;
+  border-top: 1px solid var(--rule);
+  margin-top: 6px;
+  padding-top: 8px;
+}
+
+/* ----- Hearth Salary card (4 cols) — THE BUFFER ----- */
+.home-salary {
+  grid-column: span 4;
+  padding: var(--s-6) var(--s-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.home-salary__amount {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin-top: 4px;
+}
+
+.home-salary__per {
+  font-size: 18px;
+  color: var(--ink-soft);
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-left: 2px;
+}
+
+.home-salary__sub {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  margin-bottom: var(--s-2);
+}
+
+.home-salary__chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: var(--s-2) 0;
+}
+
+.home-salary__chart-label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  fill: var(--ink-faint);
+  letter-spacing: 0.04em;
+}
+
+.home-salary__caption {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  margin-top: var(--s-2);
+}
+
+/* ----- Metric cards (4 cols each) ----- */
+.home-metric {
+  grid-column: span 4;
+  padding: var(--s-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.home-metric__num {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin-top: 4px;
+}
+
+.home-metric__main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.home-metric__caption {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.home-metric__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--forest);
+  font-size: 13.5px;
+  font-weight: 500;
+  margin-top: var(--s-1);
+}
+
+.home-metric__check-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--r-pill);
+  background: rgba(107, 184, 154, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--forest);
+}
+
+.home-metric__bar {
+  height: 6px;
+  background: var(--surface-raised);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  margin-top: var(--s-2);
+}
+
+.home-metric__bar-fill {
+  height: 100%;
+  background: var(--terracotta);
+  border-radius: var(--r-pill);
+}
+
+/* Tiny stack of probability-colored dots under "Expected in May". */
+.home-metric__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--s-2);
+}
+
+.home-metric__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-pill);
+  display: inline-block;
+}
+
+.home-metric__dots-label {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-left: var(--s-2);
+}
+
+/* ----- Insight strip (full width) ----- */
+.home-insight {
+  grid-column: span 12;
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-5) var(--s-6);
+  background: var(--surface);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-card);
+}
+
+.home-insight__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.home-insight__text {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-style: italic;
+  color: var(--ink);
+  flex: 1;
+  line-height: 1.5;
+}
+
+.home-insight__why {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--terracotta);
+  white-space: nowrap;
+}
+
+.home-insight__why:hover { color: var(--terracotta); }

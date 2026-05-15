@@ -1,0 +1,332 @@
+/* Screen 5 — Decisions: "Can I afford this?"
+   Two-column. Left: the ask. Right: the verdict. Right side gets hero shadow.
+*/
+
+.dec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.dec__subtitle {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-style: italic;
+  color: var(--ink-soft);
+  letter-spacing: -0.005em;
+  margin-top: -8px;
+}
+
+.dec__grid {
+  display: grid;
+  grid-template-columns: 4fr 6fr;
+  gap: var(--s-6);
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .dec__grid { grid-template-columns: 1fr; }
+}
+
+/* ----- LEFT column ----- */
+.dec-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.dec-ask {
+  width: 100%;
+  background: var(--surface-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: var(--s-4) var(--s-5);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  resize: vertical;
+  min-height: 88px;
+  transition: border-color var(--dur) var(--ease-soft);
+}
+
+.dec-ask:focus {
+  outline: none;
+  border-color: var(--terracotta);
+}
+
+.dec-ask::placeholder { color: var(--ink-faint); }
+
+.dec-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.dec-chip {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  padding: 7px 14px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  transition: background var(--dur) var(--ease-soft),
+              color var(--dur) var(--ease-soft),
+              border-color var(--dur) var(--ease-soft);
+  cursor: pointer;
+}
+
+.dec-chip:hover {
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+.dec-chip--active,
+.dec-chip--active:hover {
+  background: var(--terracotta-glow);
+  color: var(--terracotta);
+  border-color: rgba(232, 132, 92, 0.35);
+}
+
+.dec-recent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+}
+
+.dec-recent__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dec-recent__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.dec-recent__row:last-child { border-bottom: none; }
+
+.dec-recent__label {
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.dec-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.dec-pill--forest {
+  background: rgba(107, 184, 154, 0.16);
+  color: var(--forest);
+}
+
+.dec-pill--ochre {
+  background: rgba(232, 184, 107, 0.16);
+  color: var(--ochre);
+}
+
+.dec-pill--clay {
+  background: rgba(201, 123, 92, 0.16);
+  color: var(--clay);
+}
+
+/* ----- RIGHT — Hearth's Take ----- */
+.dec-take {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-hero);
+  padding: var(--s-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.dec-take__question {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.dec-verdict {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+}
+
+.dec-verdict__label {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--ochre);
+  font-variation-settings: 'opsz' 96;
+}
+
+.dec-verdict__conf {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dec-verdict__conf-label {
+  font-size: 13px;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+.dec-verdict__bar {
+  height: 5px;
+  background: var(--rule);
+  border-radius: var(--r-pill);
+  width: 200px;
+  overflow: hidden;
+}
+
+.dec-verdict__bar-fill {
+  height: 100%;
+  background: var(--ochre);
+  border-radius: var(--r-pill);
+  transition: width var(--dur-slow) var(--ease-soft);
+}
+
+.dec-rule {
+  height: 1px;
+  background: var(--rule);
+  margin: var(--s-2) 0;
+}
+
+/* Reasoning */
+.dec-reasoning {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.dec-reasoning__p {
+  font-size: 16px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* Impact tiles */
+.dec-impact {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-3);
+  margin-top: var(--s-2);
+}
+
+@media (max-width: 900px) {
+  .dec-impact { grid-template-columns: 1fr; }
+}
+
+.dec-impact__tile {
+  background: var(--surface-raised);
+  border-radius: var(--r-md);
+  padding: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.dec-impact__num {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.dec-impact__num--text {
+  font-size: 18px;
+}
+
+.dec-impact__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.dec-impact__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.dec-impact__check {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--r-pill);
+  background: rgba(107, 184, 154, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--forest);
+}
+
+/* What would make this a clear yes */
+.dec-clearyes {
+  background: var(--surface-raised);
+  border-radius: var(--r-md);
+  padding: var(--s-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.dec-clearyes__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.dec-clearyes__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.dec-clearyes__bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--terracotta);
+  margin-top: 9px;
+  flex-shrink: 0;
+}
+
+/* Actions row */
+.dec-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  padding-top: var(--s-2);
+}

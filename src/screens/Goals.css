@@ -1,0 +1,393 @@
+/* Screen 6 — Goals & Buffer.
+   Hero = THE BUFFER. Italy trip lives below. Sensitivity card last.
+*/
+
+.goals {
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.goals__strip {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.goals__add {
+  padding: 8px 14px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+}
+
+.goals__add:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+/* ----- SECTION 1: THE BUFFER ----- */
+.goal-buffer {
+  padding: var(--s-10);
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--s-10);
+  align-items: center;
+  box-shadow: var(--shadow-hero);
+}
+
+@media (max-width: 900px) {
+  .goal-buffer { grid-template-columns: 1fr; }
+}
+
+.goal-buffer__left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.goal-buffer__head {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  margin-top: 4px;
+}
+
+.goal-buffer__num {
+  font-family: var(--font-serif);
+  font-size: 64px;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: -0.025em;
+  line-height: 1;
+  font-variation-settings: 'opsz' 144;
+  margin-top: var(--s-3);
+}
+
+.goal-buffer__num-sub {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-top: -4px;
+}
+
+.goal-buffer__stats {
+  list-style: none;
+  padding: 0;
+  margin: var(--s-5) 0 var(--s-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.goal-buffer__stats li {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: var(--s-4);
+  align-items: baseline;
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.goal-buffer__stats li:last-child { border-bottom: none; }
+
+.goal-buffer__stat-num {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.goal-buffer__stat-num--text {
+  font-size: 17px;
+}
+
+.goal-buffer__stat-label {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.goal-buffer__how {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-size: 13px;
+  color: var(--terracotta);
+  font-weight: 500;
+  padding: 6px 0;
+  margin-top: var(--s-3);
+}
+
+.goal-buffer__how:hover { color: var(--terracotta); opacity: 0.8; }
+
+.goal-buffer__right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.goal-buffer__chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.goal-buffer__chart-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  fill: var(--ink-faint);
+  letter-spacing: 0.04em;
+}
+
+.goal-buffer__annot {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.goal-buffer__annot--ochre  { fill: var(--ochre); }
+.goal-buffer__annot--forest { fill: var(--forest); }
+
+.goal-buffer__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-5);
+  align-self: center;
+}
+
+.goal-buffer__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.goal-buffer__legend-swatch {
+  width: 22px;
+  height: 2.5px;
+  border-radius: var(--r-pill);
+  display: inline-block;
+}
+
+.goal-buffer__legend-swatch--raw    { background: var(--terracotta); }
+.goal-buffer__legend-swatch--smooth { background: var(--forest); height: 3px; }
+
+/* ----- SECTION 2: Italy trip ----- */
+.goal-italy {
+  padding: var(--s-8) var(--s-10);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+.goal-italy__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.goal-italy__name {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-top: 2px;
+}
+
+.goal-italy__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+  margin-top: var(--s-2);
+  flex-wrap: wrap;
+}
+
+.goal-italy__target {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.goal-italy__target-val {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.goal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(107, 184, 154, 0.16);
+  color: var(--forest);
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.goal-pill__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--forest);
+}
+
+.goal-italy__body {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-10);
+  align-items: center;
+}
+
+@media (max-width: 760px) {
+  .goal-italy__body { grid-template-columns: 1fr; }
+}
+
+.goal-italy__ring {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  justify-self: center;
+}
+
+.goal-italy__ring-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.goal-italy__ring-num {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.goal-italy__ring-sub {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.goal-italy__plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+/* Funding rows */
+.goal-fund {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.goal-fund__row {
+  display: grid;
+  grid-template-columns: 12px 140px 1fr;
+  gap: var(--s-3);
+  align-items: baseline;
+}
+
+@media (max-width: 720px) {
+  .goal-fund__row { grid-template-columns: 12px 1fr; }
+  .goal-fund__head { grid-column: 2; }
+  .goal-fund__text { grid-column: 2; }
+}
+
+.goal-fund__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  margin-top: 8px;
+}
+
+.goal-fund__head {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.goal-fund__text {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.goal-fund__caption {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-style: italic;
+  color: var(--ink-soft);
+  margin-top: var(--s-2);
+}
+
+/* ----- SECTION 3: Sensitivity ----- */
+.goal-card {
+  padding: var(--s-8) var(--s-10);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.goal-sens {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.goal-sens__row {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) auto 2fr;
+  align-items: baseline;
+  gap: var(--s-4);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.goal-sens__row:last-child { border-bottom: none; }
+
+.goal-sens__cond {
+  font-size: 14.5px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.goal-sens__sep {
+  color: var(--ink-faint);
+}
+
+.goal-sens__outcome {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.goal-sens__date {
+  font-weight: 600;
+  color: var(--terracotta);
+}

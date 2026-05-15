@@ -1,0 +1,177 @@
+/* Screen 2 — Range. Three input cards + a range-strip visualization. */
+
+.range-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-4);
+}
+
+@media (max-width: 720px) {
+  .range-grid { grid-template-columns: 1fr; }
+}
+
+.range-card {
+  background: var(--surface);
+  border-radius: var(--r-md);
+  padding: var(--s-5);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  border: 1px solid transparent;
+}
+
+.range-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.range-card__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  display: inline-block;
+}
+
+.range-card__eyebrow {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.range-card__label {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.range-card__input {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  transition: border-color var(--dur) var(--ease-soft),
+              background var(--dur) var(--ease-soft);
+}
+
+.range-card__input:focus-within {
+  border-color: var(--terracotta);
+  background: var(--surface-raised);
+}
+
+.range-card__currency {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--ink-soft);
+}
+
+.range-card__field {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--ink);
+  font-variation-settings: 'opsz' 96;
+  letter-spacing: -0.01em;
+  min-width: 0;
+}
+
+/* ----- Range strip visualization -----
+   Layout: a wrap container that reserves vertical space for the value
+   labels (above) and SLOW/TYPICAL/STRONG labels (below). The actual
+   8px gradient track sits dead-center of that reserved space.
+*/
+
+.range-strip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  padding: var(--s-6) var(--s-4) var(--s-2);
+}
+
+.range-strip__wrap {
+  position: relative;
+  height: 96px;            /* 40px above + 8 track + 48 below = plenty of room */
+  margin: 0 14px;          /* horizontal breathing for end dots */
+}
+
+.range-strip__track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--rule);
+}
+
+.range-strip__band {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-pill);
+  opacity: 0.55;
+}
+
+.range-strip__anchor {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+  width: 1px;              /* let absolute children spill horizontally */
+}
+
+.range-strip__anchor--slow   { left: 0%; }
+.range-strip__anchor--strong { left: 100%; }
+
+.range-strip__value {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.range-strip__dot {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--r-pill);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+.range-strip__caption {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.range-strip__caption-text {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto;
+}

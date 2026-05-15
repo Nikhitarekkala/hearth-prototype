@@ -1,0 +1,124 @@
+/* Screen 1 — Onboarding: How do you earn?
+   2x2 grid of selectable cards, each ~280x140, white surface, soft shadow.
+   Active = terracotta border + terracotta text + subtle terracotta-tint bg.
+*/
+
+/* Make the welcome moment unmistakable — this is the start of the flow. */
+.income-heading {
+  gap: var(--s-3);
+}
+
+.income-heading__welcome {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+.income-heading__head {
+  font-family: var(--font-serif);
+  font-size: 52px;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 144;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  color: var(--ink);
+  margin-top: var(--s-1);
+}
+
+@media (max-width: 640px) {
+  .income-heading__head { font-size: 36px; }
+}
+
+.income-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4);
+  max-width: 620px;
+}
+
+@media (max-width: 600px) {
+  .income-grid { grid-template-columns: 1fr; }
+}
+
+.income-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  align-items: flex-start;
+  text-align: left;
+  min-height: 140px;
+  background: var(--surface);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: var(--s-5);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  color: var(--ink);
+  transition: border-color var(--dur) var(--ease-soft),
+              background var(--dur) var(--ease-soft),
+              color var(--dur) var(--ease-soft),
+              box-shadow var(--dur) var(--ease-soft),
+              transform var(--dur-fast) var(--ease-soft);
+}
+
+.income-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-1px);
+  border-color: var(--ink-faint);
+}
+
+.income-card--active,
+.income-card--active:hover {
+  background: var(--terracotta-glow);
+  border-color: var(--terracotta);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.income-card__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-raised);
+  color: var(--clay);
+  flex-shrink: 0;
+  transition: background var(--dur) var(--ease-soft),
+              color var(--dur) var(--ease-soft);
+}
+
+.income-card--active .income-card__icon {
+  background: var(--surface-raised);
+  color: var(--terracotta);
+}
+
+.income-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.income-card__title {
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+  transition: color var(--dur) var(--ease-soft);
+}
+
+.income-card--active .income-card__title {
+  color: var(--terracotta);
+}
+
+.income-card__desc {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}

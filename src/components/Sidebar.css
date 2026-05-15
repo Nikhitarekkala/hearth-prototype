@@ -1,0 +1,92 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--rule);
+  padding: var(--s-6) var(--s-4) var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  margin: 0 calc(-1 * var(--s-2)) var(--s-3);
+  text-decoration: none;
+  border-radius: var(--r-sm);
+  transition: background var(--dur) var(--ease-soft);
+}
+
+.sidebar__brand:hover { background: var(--surface-raised); }
+
+.sidebar__wordmark {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.sidebar__footer {
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--rule);
+}
+
+.sidebar-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 10px var(--s-3);
+  border-radius: var(--r-sm);
+  color: var(--ink-soft);
+  font-size: 15px;
+  font-weight: 500;
+  transition: background var(--dur-fast) var(--ease-soft),
+              color var(--dur-fast) var(--ease-soft);
+}
+
+.sidebar-item:hover {
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+.sidebar-item--active,
+.sidebar-item--active:hover {
+  background: var(--terracotta-glow);
+  color: var(--terracotta);
+}
+
+/* The 3px terracotta marker that ties active state to brand. */
+.sidebar-item--active::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: var(--r-pill);
+  background: var(--terracotta);
+}
+
+.sidebar-item__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
