@@ -34,7 +34,7 @@ export default function Login() {
         <div className="login__actions">
           <button
             className="btn btn-primary login__cta"
-            onClick={() => navigate('/onboarding/income-type')}
+            onClick={() => navigate('/signup')}
           >
             Sign up
           </button>

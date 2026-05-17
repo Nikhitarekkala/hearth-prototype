@@ -1,0 +1,126 @@
+/* Screen 2 — Income Setup. Table-like form, headers + editable rows. */
+
+.setup {
+  max-width: 880px;
+}
+
+.setup__heading { gap: var(--s-3); }
+
+.setup__head {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 144;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .setup__head { font-size: 30px; }
+}
+
+.setup-table {
+  padding: var(--s-2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Column headers */
+.setup-table__head {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4) var(--s-3) var(--s-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.setup-table__col {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Editable rows */
+.setup-table__row {
+  display: grid;
+  gap: var(--s-2);
+  align-items: center;
+  padding: var(--s-2) var(--s-2) var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--rule);
+  transition: background var(--dur) var(--ease-soft);
+}
+
+.setup-table__row:hover { background: var(--bg); }
+
+.setup-table__cell {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  padding: 10px 10px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  transition: border-color var(--dur) var(--ease-soft),
+              background var(--dur) var(--ease-soft);
+}
+
+.setup-table__cell:focus {
+  outline: none;
+  border-color: var(--rule);
+  background: var(--bg);
+}
+
+.setup-table__row:hover .setup-table__cell { background: var(--surface); }
+.setup-table__row:hover .setup-table__cell:focus { background: var(--bg); }
+
+.setup-table__cell--lead {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.setup-table__cell--tag {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+/* Tiny remove button on the row's right edge */
+.setup-table__remove {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-pill);
+  color: var(--ink-faint);
+  font-size: 18px;
+  line-height: 1;
+  transition: color var(--dur) var(--ease-soft),
+              background var(--dur) var(--ease-soft);
+}
+
+.setup-table__remove:hover {
+  color: var(--clay);
+  background: var(--surface-raised);
+}
+
+/* + Add row */
+.setup-table__add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin: var(--s-3);
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  color: var(--terracotta);
+  font-weight: 500;
+  transition: background var(--dur) var(--ease-soft);
+}
+
+.setup-table__add:hover {
+  background: var(--terracotta-glow);
+}

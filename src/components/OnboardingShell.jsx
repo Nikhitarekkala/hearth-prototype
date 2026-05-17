@@ -6,8 +6,10 @@ import './OnboardingShell.css'
 // (e.g. "1 of 4" + thin progress bar) sits top-right. The step is derived
 // from the current route so each onboarding screen stays focused on content.
 const STEP_BY_PATH = {
-  '/onboarding/income-type': { step: 1, total: 4 },
-  '/onboarding/range': { step: 2, total: 4 },
+  '/onboarding/income-type':     { step: 1, total: 4 },
+  '/onboarding/setup':           { step: 2, total: 4 },
+  '/onboarding/forecast':        { step: 3, total: 4 },
+  '/onboarding/recommendation':  { step: 4, total: 4 },
 }
 
 function StepIndicator({ step, total }) {

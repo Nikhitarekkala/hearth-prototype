@@ -6,7 +6,7 @@ import './AppLayout.css'
 // optional subtitle (date label for Home, "Sunday Digest" for Insights).
 const VIEW_META = {
   '/home':      { title: 'Home',           sub: 'Monday, April 27' },
-  '/pipeline':  { title: 'Pipeline' },
+  '/income':    { title: 'Income' },
   '/decisions': { title: 'Decisions' },
   '/goals':     { title: 'Goals & Buffer' },
   '/insights':  { title: 'Insights',       sub: 'Sunday Digest' },

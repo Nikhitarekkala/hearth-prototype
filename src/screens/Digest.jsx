@@ -1,13 +1,28 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { FlameGlyph } from '../components/Icons'
 import './Digest.css'
 
-// Screen 7 — Sunday Digest.
-// A narrow editorial column. Reads like an in-app letter, not a dashboard.
-// The buffer story is woven into Sections 1 and 2.
+// Screen 7 — Sunday Digest. Editorial column.
+// "Adjust digest preferences" expands an inline form with real controls.
+// "Learn how" expands a privacy explainer.
 
 export default function Digest() {
   const navigate = useNavigate()
+  const [prefsOpen, setPrefsOpen]   = useState(false)
+  const [learnOpen, setLearnOpen]   = useState(false)
+  const [cadence,   setCadence]     = useState('weekly')
+  const [topics,    setTopics]      = useState({
+    income: true,
+    spending: true,
+    goals: true,
+    taxes: false,
+  })
+
+  const toggleTopic = (k) => setTopics((t) => ({ ...t, [k]: !t[k] }))
+
+  // Count of "considered" sections that the digest will include
+  const topicCount = Object.values(topics).filter(Boolean).length
 
   return (
     <article className="digest">
@@ -52,7 +67,6 @@ export default function Digest() {
         </p>
       </section>
 
-      {/* Divider with a centered terracotta flame mark. */}
       <div className="digest__divider" aria-hidden>
         <span className="digest__divider-rule" />
         <span className="digest__divider-mark"><FlameGlyph size={18} /></span>
@@ -63,15 +77,100 @@ export default function Digest() {
         <button className="btn btn-primary" onClick={() => navigate('/home')}>
           Plan next week →
         </button>
-        <button className="btn btn-ghost digest__ghost">
-          Adjust digest preferences
+        <button
+          className="btn btn-ghost digest__ghost"
+          onClick={() => setPrefsOpen((v) => !v)}
+          aria-expanded={prefsOpen}
+        >
+          {prefsOpen ? 'Hide preferences' : 'Adjust digest preferences'}
         </button>
       </div>
 
+      {/* Expanded preferences panel */}
+      {prefsOpen && (
+        <section className="digest-prefs">
+          <span className="t-label">Digest preferences</span>
+
+          <div className="digest-prefs__row">
+            <span className="digest-prefs__label">Cadence</span>
+            <div className="digest-prefs__seg">
+              {['weekly', 'biweekly', 'monthly'].map((c) => (
+                <button
+                  key={c}
+                  className={
+                    'digest-prefs__seg-btn' +
+                    (cadence === c ? ' digest-prefs__seg-btn--active' : '')
+                  }
+                  onClick={() => setCadence(c)}
+                >
+                  {c[0].toUpperCase() + c.slice(1)}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="digest-prefs__row">
+            <span className="digest-prefs__label">Sections to include</span>
+            <div className="digest-prefs__topics">
+              {[
+                { k: 'income',   label: 'Income & pipeline' },
+                { k: 'spending', label: 'Spending patterns' },
+                { k: 'goals',    label: 'Goals & buffer' },
+                { k: 'taxes',    label: 'Tax reserve' },
+              ].map((t) => (
+                <button
+                  key={t.k}
+                  className={
+                    'digest-prefs__topic' +
+                    (topics[t.k] ? ' digest-prefs__topic--on' : '')
+                  }
+                  onClick={() => toggleTopic(t.k)}
+                  aria-pressed={topics[t.k]}
+                >
+                  {topics[t.k] ? '✓ ' : ''}
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <p className="digest-prefs__sum">
+            Your next digest will be{' '}
+            <span style={{ color: 'var(--terracotta)', fontWeight: 600 }}>
+              {cadence}
+            </span>{' '}
+            and include{' '}
+            <span className="numeric" style={{ fontWeight: 600 }}>{topicCount}</span> of 4
+            sections.
+          </p>
+        </section>
+      )}
+
       <p className="digest__footer">
         Hearth digests are written from your real data. We never share your
-        numbers. <a className="digest__footer-link">Learn how →</a>
+        numbers.{' '}
+        <a
+          className="digest__footer-link"
+          onClick={() => setLearnOpen((v) => !v)}
+        >
+          {learnOpen ? 'Hide' : 'Learn how'} →
+        </a>
       </p>
+
+      {learnOpen && (
+        <div className="digest__learn">
+          <p>
+            Every word in your digest is generated locally from numbers in
+            your Hearth account — no copy is written by a human, and your
+            data never leaves the device unencrypted.
+          </p>
+          <p>
+            The language model that drafts these summaries runs against an
+            anonymized snapshot. Account identifiers, client names, and
+            personal details are stripped before any external call is made.
+          </p>
+        </div>
+      )}
     </article>
   )
 }

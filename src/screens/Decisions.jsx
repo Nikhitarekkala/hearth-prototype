@@ -1,26 +1,16 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { IconCheck, IconArrowDown } from '../components/Icons'
+import { DECISIONS, RECENT_DECISIONS, RECENT_DETAIL } from '../data/decisions'
 import './Decisions.css'
 
 // Screen 5 — Decisions: "Can I afford this?"
-// The screen that proves Hearth is an advisor, not a dashboard.
-// Left rail: the question. Right card: the verdict, reasoning, and "what would make this a clear yes".
+// Chips and recent rows both drive the right side. Bottom actions trigger
+// real state changes — applying a plan, saving for later, or cycling
+// alternatives that swap the verdict and confidence numbers.
 
-const QUESTION_CHIPS = [
-  { id: 'italy',    label: 'Take the Italy trip ($4,200)' },
-  { id: 'lease',    label: 'Sign a $2,400/mo lease' },
-  { id: 'macbook',  label: 'Buy a new MacBook ($2,800)' },
-  { id: 'pause',    label: 'Pause work for September' },
-]
+const ALL_CHIPS = Object.values(DECISIONS).map((d) => ({ id: d.id, label: d.chip }))
 
-const RECENT = [
-  { label: '$1,200 dental work — March 12',          verdict: 'Yes, easily',       tone: 'forest' },
-  { label: 'Quarterly tax payment — March 31',       verdict: 'On time',           tone: 'forest' },
-  { label: '$8K equipment upgrade — Feb 10',         verdict: 'Yes, with caveats', tone: 'ochre' },
-  { label: 'Take fewer projects in summer — Feb 1',  verdict: 'Not yet',           tone: 'clay'  },
-]
-
-// Stylized 2-line down-sparkline for the runway impact tile.
+// Stylized down-sparkline for the runway impact tile.
 function ImpactSpark() {
   return (
     <svg width="80" height="24" viewBox="0 0 80 24" fill="none" aria-hidden>
@@ -36,34 +26,87 @@ function ImpactSpark() {
 }
 
 export default function Decisions() {
-  const [selectedChip, setSelectedChip] = useState('italy')
-  const [question, setQuestion] = useState('Can I afford the Italy trip in August?')
+  // Active source: 'chip:italy' / 'recent:dental'. Knowing the source lets us
+  // surface the right copy and pull from the right detail bag.
+  const [active, setActive] = useState('chip:italy')
+
+  // Cycle index for "See alternatives" — counts within the current decision.
+  const [altIndex, setAltIndex] = useState(0)
+
+  // Per-decision "applied" / "saved" states so the actions feel real.
+  const [appliedSet, setAppliedSet]   = useState(new Set())
+  const [savedItems, setSavedItems]   = useState([])   // dynamic recent list
+
+  // Resolve the active decision detail.
+  const detail = useMemo(() => {
+    const [src, id] = active.split(':')
+    if (src === 'chip')   return { kind: 'chip',   ...DECISIONS[id], _id: id }
+    if (src === 'recent') return { kind: 'recent', ...(RECENT_DETAIL[id] || {}), _id: id }
+    return null
+  }, [active])
+
+  // Allow "See alternatives" to swap verdict for the chip-mode flow.
+  const altList = detail?.alternatives || []
+  const showingAlt = detail?.kind === 'chip' && altList.length > 0 && altIndex > 0
+  const verdict =
+    showingAlt
+      ? { label: altList[altIndex - 1].verdict, tone: altList[altIndex - 1].tone, confidence: altList[altIndex - 1].confidence }
+      : detail?.verdict
+
+  const applied = detail && appliedSet.has(detail._id)
+
+  const onSelectChip = (id) => {
+    setActive(`chip:${id}`)
+    setAltIndex(0)
+  }
+  const onSelectRecent = (id) => {
+    setActive(`recent:${id}`)
+    setAltIndex(0)
+  }
+  const onApply = () => {
+    if (!detail || detail.kind !== 'chip') return
+    setAppliedSet((s) => new Set(s).add(detail._id))
+  }
+  const onSaveForLater = () => {
+    if (!detail || detail.kind !== 'chip') return
+    if (savedItems.find((s) => s.id === detail._id)) return
+    setSavedItems((prev) => [
+      { id: detail._id, label: detail.title, verdict: 'Saved', tone: 'ochre' },
+      ...prev,
+    ])
+  }
+  const onCycleAlternatives = () => {
+    if (!detail?.alternatives?.length) return
+    setAltIndex((i) => (i + 1) % (detail.alternatives.length + 1))
+  }
+
+  // Combine the static + dynamic recent rows.
+  const recentList = [...savedItems, ...RECENT_DECISIONS]
 
   return (
     <div className="dec">
       <p className="dec__subtitle">The question you actually ask yourself.</p>
 
       <div className="dec__grid">
-        {/* ----- LEFT: Ask Hearth + recent decisions ----- */}
+        {/* ===== LEFT ===== */}
         <aside className="dec-left">
           <span className="t-label">Ask Hearth</span>
 
           <textarea
             className="dec-ask"
             rows="3"
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            placeholder="Try: 'Can I afford the Italy trip in August?'"
+            value={detail?.title || ''}
+            readOnly
           />
 
           <div className="dec-chips">
-            {QUESTION_CHIPS.map((c) => (
+            {ALL_CHIPS.map((c) => (
               <button
                 key={c.id}
                 className={
-                  'dec-chip' + (selectedChip === c.id ? ' dec-chip--active' : '')
+                  'dec-chip' + (active === `chip:${c.id}` ? ' dec-chip--active' : '')
                 }
-                onClick={() => setSelectedChip(c.id)}
+                onClick={() => onSelectChip(c.id)}
               >
                 {c.label}
               </button>
@@ -73,36 +116,58 @@ export default function Decisions() {
           <div className="dec-recent">
             <span className="t-label">Recent decisions</span>
             <ul className="dec-recent__list">
-              {RECENT.map((r) => (
-                <li className="dec-recent__row" key={r.label}>
-                  <span className="dec-recent__label">{r.label}</span>
-                  <span className={`dec-pill dec-pill--${r.tone}`}>
-                    {r.verdict}
-                  </span>
+              {recentList.map((r) => (
+                <li key={r.id}>
+                  <button
+                    type="button"
+                    className={
+                      'dec-recent__row' +
+                      (active === `recent:${r.id}` ? ' dec-recent__row--active' : '')
+                    }
+                    onClick={() => onSelectRecent(r.id)}
+                  >
+                    <span className="dec-recent__label">{r.label}</span>
+                    <span className={`dec-pill dec-pill--${r.tone}`}>{r.verdict}</span>
+                  </button>
                 </li>
               ))}
             </ul>
           </div>
         </aside>
 
-        {/* ----- RIGHT: Hearth's Take ----- */}
+        {/* ===== RIGHT — Hearth's Take ===== */}
         <section className="dec-take">
           <span className="t-label">Hearth&rsquo;s take</span>
-          <h2 className="dec-take__question">
-            The Italy trip — <span className="numeric">$4,200</span>, August 2026
-          </h2>
+          <h2 className="dec-take__question">{detail?.title}</h2>
 
-          {/* Verdict block */}
+          {/* Verdict block — re-renders when alternatives are cycled */}
           <div className="dec-verdict">
-            <span className="dec-verdict__label">Yes, with caveats</span>
+            <span
+              className="dec-verdict__label"
+              style={{ color: `var(--${verdict?.tone || 'ochre'})` }}
+            >
+              {verdict?.label}
+            </span>
             <div className="dec-verdict__conf">
               <span className="dec-verdict__conf-label">
-                <span className="numeric">82%</span> confident
+                <span className="numeric">{verdict?.confidence}%</span> confident
               </span>
               <div className="dec-verdict__bar">
-                <div className="dec-verdict__bar-fill" style={{ width: '82%' }} />
+                <div
+                  className="dec-verdict__bar-fill"
+                  style={{
+                    width: `${verdict?.confidence || 0}%`,
+                    background: `var(--${verdict?.tone || 'ochre'})`,
+                  }}
+                />
               </div>
             </div>
+
+            {showingAlt && (
+              <span className="dec-verdict__alt-tag">
+                Showing alternative · {altList[altIndex - 1].label}
+              </span>
+            )}
           </div>
 
           <div className="dec-rule" />
@@ -110,80 +175,87 @@ export default function Decisions() {
           {/* Reasoning */}
           <div className="dec-reasoning">
             <span className="t-label">How Hearth sees it</span>
-            <p className="dec-reasoning__p">
-              Your weighted pipeline carries you through August with{' '}
-              <span className="numeric">$3,200</span> of cushion. The Acme
-              close on May 8 is the load-bearing event — if it slips past
-              June, you&rsquo;d be funding the trip from your buffer, which is
-              fine but tighter. The Northbound pitch is upside, not budgeted.
-            </p>
+            <p className="dec-reasoning__p">{detail?.reasoning}</p>
           </div>
 
-          {/* Impact tiles */}
+          {/* Impact tiles — fully data-driven */}
           <div className="dec-impact">
-            <article className="dec-impact__tile">
-              <span className="t-label">Runway</span>
-              <div className="dec-impact__row">
-                <span className="numeric dec-impact__num">47 → 32 days</span>
-                <ImpactSpark />
-              </div>
-              <span className="dec-impact__note" style={{ color: 'var(--ochre)' }}>
-                <IconArrowDown width={12} height={12} />
-                Tightens, still safe
-              </span>
-            </article>
-
-            <article className="dec-impact__tile">
-              <span className="t-label">Buffer health</span>
-              <span className="numeric dec-impact__num">$5,400 → $3,100</span>
-              <span className="dec-impact__note" style={{ color: 'var(--ochre)' }}>
-                <IconArrowDown width={12} height={12} />
-                Below comfort line
-              </span>
-            </article>
-
-            <article className="dec-impact__tile">
-              <span className="t-label">Goal timing</span>
-              <span className="numeric dec-impact__num dec-impact__num--text">
-                Trip funded
-              </span>
-              <span className="dec-impact__note" style={{ color: 'var(--forest)' }}>
-                <span className="dec-impact__check">
-                  <IconCheck width={11} height={11} />
+            {detail?.impact?.map((tile, i) => (
+              <article className="dec-impact__tile" key={tile.label}>
+                <span className="t-label">{tile.label}</span>
+                <div className="dec-impact__row">
+                  <span
+                    className={
+                      'numeric dec-impact__num' +
+                      (tile.value.match(/^\D/) ? ' dec-impact__num--text' : '')
+                    }
+                  >
+                    {tile.value}
+                  </span>
+                  {i === 0 && tile.tone === 'ochre' && <ImpactSpark />}
+                </div>
+                <span
+                  className="dec-impact__note"
+                  style={{ color: `var(--${tile.tone})` }}
+                >
+                  {tile.tone === 'forest' ? (
+                    <span className="dec-impact__check">
+                      <IconCheck width={11} height={11} />
+                    </span>
+                  ) : (
+                    <IconArrowDown width={12} height={12} />
+                  )}
+                  {tile.note}
                 </span>
-                August trip on schedule
+              </article>
+            ))}
+          </div>
+
+          {/* Clear-yes block — only when chip-mode and items exist */}
+          {detail?.kind === 'chip' && detail.clearYes?.length > 0 && (
+            <div className="dec-clearyes">
+              <span className="t-label">What would make this a clear yes</span>
+              <ul className="dec-clearyes__list">
+                {detail.clearYes.map((item, i) => (
+                  <li className="dec-clearyes__row" key={i}>
+                    <span className="dec-clearyes__bullet" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Applied confirmation */}
+          {applied && (
+            <div className="dec-applied">
+              <span className="dec-applied__icon">
+                <IconCheck width={14} height={14} />
               </span>
-            </article>
-          </div>
+              Plan applied. Your Home screen has updated to reflect this choice.
+            </div>
+          )}
 
-          {/* What would make this a clear yes */}
-          <div className="dec-clearyes">
-            <span className="t-label">What would make this a clear yes</span>
-            <ul className="dec-clearyes__list">
-              <li className="dec-clearyes__row">
-                <span className="dec-clearyes__bullet" />
-                Northbound says yes (decision due Friday)
-              </li>
-              <li className="dec-clearyes__row">
-                <span className="dec-clearyes__bullet" />
-                Move Italy to September — adds{' '}
-                <span className="numeric">$1,800</span> buffer
-              </li>
-              <li className="dec-clearyes__row">
-                <span className="dec-clearyes__bullet" />
-                Cut discretionary by <span className="numeric">$120</span>
-                /wk through July
-              </li>
-            </ul>
-          </div>
-
-          <div className="dec-actions">
-            <button className="btn btn-primary">
-              I&rsquo;m doing it — adjust my plan
-            </button>
-            <button className="btn btn-ghost">Save for later</button>
-            <button className="btn btn-ghost">See alternative scenarios</button>
-          </div>
+          {/* Actions — only for chip mode (recent is read-only) */}
+          {detail?.kind === 'chip' && (
+            <div className="dec-actions">
+              <button
+                className="btn btn-primary"
+                onClick={onApply}
+                disabled={applied}
+              >
+                {applied ? 'Applied' : 'I’m doing it — adjust my plan'}
+              </button>
+              <button className="btn btn-ghost" onClick={onSaveForLater}>
+                Save for later
+              </button>
+              {altList.length > 0 && (
+                <button className="btn btn-ghost" onClick={onCycleAlternatives}>
+                  {altIndex === 0 ? 'See alternatives' : `Alternative ${altIndex} of ${altList.length}`}
+                </button>
+              )}
+            </div>
+          )}
         </section>
       </div>
     </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { IconArrowRight } from '../components/Icons'
 import './IncomeType.css'
 
@@ -82,8 +82,15 @@ const OPTIONS = [
 ]
 
 export default function IncomeType() {
-  // Maya's pre-selection.
-  const [selected, setSelected] = useState('freelance')
+  // When the user lands here via browser-back from a later screen, the URL
+  // still has ?type=X — read it so their previous choice is pre-selected.
+  // Defaults to Maya's profile (freelance) when there's no param.
+  const [params] = useSearchParams()
+  const initial = ['freelance', 'commission', 'mixed', 'multiple']
+    .includes(params.get('type'))
+    ? params.get('type')
+    : 'freelance'
+  const [selected, setSelected] = useState(initial)
   const navigate = useNavigate()
 
   return (
@@ -129,7 +136,7 @@ export default function IncomeType() {
         <button
           className="btn btn-primary"
           disabled={!selected}
-          onClick={() => navigate('/onboarding/range')}
+          onClick={() => navigate(`/onboarding/setup?type=${selected}`)}
         >
           Continue
           <IconArrowRight />

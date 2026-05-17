@@ -108,6 +108,7 @@ function probColor(p) {
 
 export default function Home() {
   const [mathOpen, setMathOpen] = useState(false)
+  const [whyOpen, setWhyOpen]   = useState(false)
 
   return (
     <div className="home">
@@ -247,8 +248,36 @@ export default function Home() {
             Acme moved your kickoff to next Tuesday — your spendable went up{' '}
             <span className="numeric">$120</span>/week.
           </p>
-          <button className="home-insight__why">Why? →</button>
+          <button
+            className="home-insight__why"
+            onClick={() => setWhyOpen((v) => !v)}
+            aria-expanded={whyOpen}
+          >
+            {whyOpen ? 'Hide' : 'Why?'} →
+          </button>
         </section>
+
+        {whyOpen && (
+          <section className="home-why">
+            <span className="t-label">Why this number changed</span>
+            <ul className="home-why__list">
+              <li>
+                Acme kickoff shifted from <span className="numeric">May 8</span> to{' '}
+                <span className="numeric">May 12</span> — the same {' '}
+                <span className="numeric">$12,000</span> still arrives, but
+                later in your forecast window.
+              </li>
+              <li>
+                That pushes <span className="numeric">$480</span> of weighted
+                income into the next 4-week period, raising the weekly
+                spendable by <span className="numeric">$120</span>.
+              </li>
+              <li>
+                Your buffer wasn’t touched. Nothing else moved.
+              </li>
+            </ul>
+          </section>
+        )}
       </div>
     </div>
   )

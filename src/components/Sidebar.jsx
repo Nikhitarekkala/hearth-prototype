@@ -12,7 +12,7 @@ import './Sidebar.css'
 
 const PRIMARY_NAV = [
   { to: '/home', label: 'Home', icon: IconHome },
-  { to: '/pipeline', label: 'Pipeline', icon: IconPipeline },
+  { to: '/income', label: 'Income', icon: IconPipeline },
   { to: '/decisions', label: 'Decisions', icon: IconScenarios },
   { to: '/goals', label: 'Goals & Buffer', icon: IconGoals },
   { to: '/insights', label: 'Insights', icon: IconInsights },

@@ -2,8 +2,11 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import OnboardingShell from './components/OnboardingShell'
 import AppLayout from './components/AppLayout'
 import Login from './screens/Login'
+import Signup from './screens/Signup'
 import IncomeType from './screens/IncomeType'
-import Range from './screens/Range'
+import Setup from './screens/Setup'
+import Forecast from './screens/Forecast'
+import Recommendation from './screens/Recommendation'
 import Home from './screens/Home'
 import Pipeline from './screens/Pipeline'
 import Decisions from './screens/Decisions'
@@ -36,16 +39,19 @@ export default function App() {
         {/* Landing — login / signup */}
         <Route path="/login" element={<Login />} />
 
-        {/* Onboarding (no sidebar) */}
+        {/* Signup + Onboarding (no sidebar, shares the centered shell) */}
         <Route element={<OnboardingShell />}>
-          <Route path="/onboarding/income-type" element={<IncomeType />} />
-          <Route path="/onboarding/range" element={<Range />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/onboarding/income-type"    element={<IncomeType />} />
+          <Route path="/onboarding/setup"          element={<Setup />} />
+          <Route path="/onboarding/forecast"       element={<Forecast />} />
+          <Route path="/onboarding/recommendation" element={<Recommendation />} />
         </Route>
 
         {/* App (sidebar) */}
         <Route element={<AppLayout />}>
           <Route path="/home" element={<Home />} />
-          <Route path="/pipeline" element={<Pipeline />} />
+          <Route path="/income" element={<Pipeline />} />
           <Route path="/decisions" element={<Decisions />} />
           <Route path="/goals" element={<Goals />} />
           <Route path="/insights" element={<Digest />} />

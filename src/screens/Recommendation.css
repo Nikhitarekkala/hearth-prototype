@@ -1,0 +1,126 @@
+/* Screen 4 — Recommendation. */
+
+.rec { max-width: 720px; }
+
+.rec__heading { gap: var(--s-3); }
+
+.rec__head {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 144;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .rec__head { font-size: 30px; }
+}
+
+.rec-card {
+  position: relative;
+  padding: var(--s-10);
+  box-shadow: var(--shadow-hero);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.rec-card__mark {
+  position: absolute;
+  top: var(--s-6);
+  right: var(--s-6);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-pill);
+  background: var(--terracotta-glow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--terracotta);
+}
+
+.rec-card__eyebrow {
+  letter-spacing: 0.08em;
+  color: var(--terracotta);
+}
+
+.rec-card__title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.rec-card__amount-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  margin-top: var(--s-2);
+}
+
+.rec-card__amount {
+  font-family: var(--font-serif);
+  font-size: 64px;
+  font-weight: 400;
+  font-variation-settings: 'opsz' 144;
+  letter-spacing: -0.028em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .rec-card__amount { font-size: 48px; }
+}
+
+.rec-card__unit {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+}
+
+.rec-card__rule {
+  height: 1px;
+  background: var(--rule);
+  margin: var(--s-4) 0 var(--s-2);
+}
+
+.rec-card__reason {
+  font-size: 16px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.rec-card__foot {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-style: italic;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  margin-top: var(--s-2);
+}
+
+.rec__actions {
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.rec__adjust {
+  color: var(--ink-soft);
+  padding: 13px 18px;
+}
+
+.rec-card__alt-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: var(--s-2);
+}

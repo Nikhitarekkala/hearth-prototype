@@ -93,3 +93,100 @@
   font-weight: 500;
 }
 .digest__footer-link:hover { color: var(--terracotta); }
+
+/* Expanded preferences panel */
+.digest-prefs {
+  margin-top: var(--s-3);
+  padding: var(--s-5) var(--s-6);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.digest-prefs__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.digest-prefs__label {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.digest-prefs__seg {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--bg);
+  border-radius: var(--r-pill);
+  padding: 4px;
+  align-self: flex-start;
+}
+
+.digest-prefs__seg-btn {
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: background var(--dur) var(--ease-soft),
+              color var(--dur) var(--ease-soft);
+}
+
+.digest-prefs__seg-btn--active {
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+.digest-prefs__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.digest-prefs__topic {
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  font-size: 13px;
+  color: var(--ink-soft);
+  transition: background var(--dur) var(--ease-soft),
+              color var(--dur) var(--ease-soft),
+              border-color var(--dur) var(--ease-soft);
+}
+
+.digest-prefs__topic--on {
+  background: var(--terracotta-glow);
+  color: var(--terracotta);
+  border-color: rgba(232, 132, 92, 0.35);
+}
+
+.digest-prefs__sum {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-top: var(--s-1);
+}
+
+/* Learn-how explainer below the footer */
+.digest__learn {
+  margin-top: var(--s-3);
+  padding: var(--s-4) var(--s-5);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}

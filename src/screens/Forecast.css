@@ -1,0 +1,140 @@
+/* Screen 3 — Forecast preview. Container + four chart styles. */
+
+.forecast { max-width: 940px; }
+
+.forecast__heading { gap: var(--s-3); }
+
+.forecast__head {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 144;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .forecast__head { font-size: 30px; }
+}
+
+.forecast-card {
+  padding: var(--s-5);
+  box-shadow: var(--shadow-hero);
+}
+
+.forecast-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Shared chart text styles */
+.forecast-chart__axis {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  fill: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+.forecast-chart__today {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  fill: var(--terracotta);
+}
+
+.forecast-chart__legend {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  fill: var(--ink-soft);
+}
+
+/* Gantt-specific */
+.forecast-chart__rail-client {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.forecast-chart__rail-project {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  fill: var(--ink-soft);
+}
+
+.forecast-chart__bar-label {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+/* Fan-chart end labels */
+.forecast-chart__end {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.forecast-chart__end--best  { fill: var(--terracotta); }
+.forecast-chart__end--exp   { fill: var(--ochre); }
+.forecast-chart__end--worst { fill: var(--clay); }
+
+/* Highlight strip — the "aha" callout that ties the chart to a feeling */
+.forecast-highlight {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-5);
+  background: var(--surface);
+  border: 1px solid var(--terracotta-glow);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-card);
+}
+
+.forecast-highlight__icon {
+  flex-shrink: 0;
+  color: var(--terracotta);
+  display: inline-flex;
+}
+
+.forecast-highlight__text {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.5;
+  flex: 1;
+  text-align: left;
+  margin: 0;
+}
+
+/* Interactive variant — looks like the static one but clickable */
+.forecast-highlight--button {
+  width: 100%;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease-soft),
+              transform var(--dur-fast) var(--ease-soft);
+}
+
+.forecast-highlight--button:hover {
+  border-color: var(--terracotta);
+  transform: translateY(-1px);
+}
+
+.forecast-highlight--on {
+  background: var(--terracotta-glow);
+  border-color: var(--terracotta);
+}
+
+.forecast-highlight__cta {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--terracotta);
+  white-space: nowrap;
+}
